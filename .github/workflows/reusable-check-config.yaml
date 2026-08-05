@@ -34,7 +34,9 @@ jobs:
       - uses: ./.github/workflows/actions/build
         name: Build
       - name: Check Assets
-        run: make check-assets network=${{ inputs.network }}
+        env:
+          NETWORK: ${{ inputs.network }}
+        run: make check-assets network="$NETWORK"
 
   check-feelibs:
     runs-on: ubuntu-latest
@@ -44,7 +46,9 @@ jobs:
       - uses: ./.github/workflows/actions/build
         name: Build
       - name: Check Feelibs
-        run: make check-feelibs network=${{ inputs.network }}
+        env:
+          NETWORK: ${{ inputs.network }}
+        run: make check-feelibs network="$NETWORK"
 
   check-treasurer:
     runs-on: ubuntu-latest
@@ -54,7 +58,9 @@ jobs:
       - uses: ./.github/workflows/actions/build
         name: Build
       - name: Check Treasurer
-        run: make check-treasurer network=${{ inputs.network }}
+        env:
+          NETWORK: ${{ inputs.network }}
+        run: make check-treasurer network="$NETWORK"
 
   check-staking:
     runs-on: ubuntu-latest
@@ -64,7 +70,9 @@ jobs:
       - uses: ./.github/workflows/actions/build
         name: Build
       - name: Check Staking
-        run: make check-staking network=${{ inputs.network }}
+        env:
+          NETWORK: ${{ inputs.network }}
+        run: make check-staking network="$NETWORK"
 
   check-rewarder:
     runs-on: ubuntu-latest
@@ -74,7 +82,9 @@ jobs:
       - uses: ./.github/workflows/actions/build
         name: Build
       - name: Check Rewarder
-        run: make check-rewarder network=${{ inputs.network }}
+        env:
+          NETWORK: ${{ inputs.network }}
+        run: make check-rewarder network="$NETWORK"
 
   check-oft-wrapper:
     runs-on: ubuntu-latest
@@ -84,7 +94,9 @@ jobs:
       - uses: ./.github/workflows/actions/build
         name: Build
       - name: Check OFT Wrapper
-        run: make check-oft-wrapper network=${{ inputs.network }}
+        env:
+          NETWORK: ${{ inputs.network }}
+        run: make check-oft-wrapper network="$NETWORK"
 
   generate-matrix:
     runs-on: ubuntu-latest
@@ -93,8 +105,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: set-matrix
+        env:
+          NETWORK: ${{ inputs.network }}
         run: |
-          CHAINS=$(NETWORK=${{ inputs.network }} node .github/workflows/scripts/load-chains.js)
+          CHAINS=$(NETWORK="$NETWORK" node .github/workflows/scripts/load-chains.js)
           echo "chains=$CHAINS" >> $GITHUB_OUTPUT
 
   check-credit-messaging:
@@ -111,8 +125,9 @@ jobs:
       - uses: ./.github/workflows/actions/build
         name: Build
       - name: Check Credit Messaging for ${{ matrix.chain }}
-        run: make check-credit-messaging network=${{ inputs.network }}
+        run: make check-credit-messaging network="$NETWORK"
         env:
+          NETWORK: ${{ inputs.network }}
           FROM_CHAINS: ${{ matrix.chain }}
 
   check-token-messaging:
@@ -129,6 +144,7 @@ jobs:
       - uses: ./.github/workflows/actions/build
         name: Build
       - name: Check Token Messaging for ${{ matrix.chain }}
-        run: make check-token-messaging network=${{ inputs.network }}
+        run: make check-token-messaging network="$NETWORK"
         env:
+          NETWORK: ${{ inputs.network }}
           FROM_CHAINS: ${{ matrix.chain }}

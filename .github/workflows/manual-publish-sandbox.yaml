@@ -66,14 +66,16 @@ jobs:
           STG_IMAGE_TAG: ${{ inputs.tag }}
 
       - name: Create changeset
+        env:
+          TAG: ${{ inputs.tag }}
         run: |
-          cat << EOF > .changeset/stinky-sandbox-${{ inputs.tag }}.md
+          cat << EOF > ".changeset/stinky-sandbox-${TAG}.md"
           ---
           "@stargatefinance/stg-evm-v2": patch
           "@stargatefinance/stg-evm-sdk-v2": patch
           ---
 
-          Sandbox deployments for ${{ inputs.tag }} image tag
+          Sandbox deployments for ${TAG} image tag
           EOF
 
       # And create a PR to the base branch with any deployments created
